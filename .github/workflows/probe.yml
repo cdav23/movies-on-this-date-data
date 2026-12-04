@@ -1,0 +1,15 @@
+name: Probe Box Office Mojo
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch sample pages
+        run: |
+          for u in "https://www.boxofficemojo.com/year/2009/?grossesOption=totalGrosses" \
+                   "https://www.boxofficemojo.com/release/rl876971521/" \
+                   "https://www.boxofficemojo.com/release/rl876971521/weekend/"; do
+            code=$(curl -s -o page.html -w "%{http_code}" -A "Mozilla/5.0" "$u")
+            echo "$code $(wc -c < page.html) bytes, rows: $(grep -c '<tr>' page.html) $u"
+          done
