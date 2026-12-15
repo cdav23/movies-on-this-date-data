@@ -1,8 +1,6 @@
 name: Build feed
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 20 * * 1"   # Mondays after weekend actuals post
 permissions:
   contents: write
 concurrency:
